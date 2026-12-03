@@ -273,6 +273,130 @@ bool loadEvents(const string& filename,
     }
     return true;
 }
+// ================== T04: LOAD IDENTITY LINKS & TRANSACTIONS ==================
+
+bool parsePositiveInt(const string& s, int& outValue) {
+    if (!isAllDigits(s) || s.size() > 9) return false;
+    long long val = 0;
+    for (size_t i = 0; i < s.size(); i++) {
+        val = val * 10 + (s[i] - '0');
+    }
+    if (val <= 0) return false;
+    outValue = static_cast<int>(val);
+    return true;
+}
+
+bool parseNonNegativeAmount(const string& s, long long& outValue) {
+    if (!isAllDigits(s) || s.size() > 15) return false;
+    long long val = 0;
+    for (size_t i = 0; i < s.size(); i++) {
+        val = val * 10 + (s[i] - '0');
+    }
+    outValue = val;
+    return true;
+}
+
+bool sessionExists(const vector<Session>& sessions, const string& sessionId) {
+    for (size_t i = 0; i < sessions.size(); i++) {
+        if (sessions[i].id == sessionId) return true;
+    }
+    return false;
+}
+
+int findLink(const vector<Link>& links, const string& sessionId) {
+    for (size_t i = 0; i < links.size(); i++) {
+        if (links[i].sessionId == sessionId) return static_cast<int>(i);
+    }
+    return -1;
+}
+
+bool loadIdentityLinks(const string& path,
+                       const vector<Session>& sessions,
+                       vector<Link>& links) {
+    links.clear();
+    ifstream in(path.c_str());
+    if (!in.is_open()) {
+        cerr << "ERROR: cannot open file '" << path << "'\n";
+        return false;
+    }
+
+    string line;
+    int lineNo = 0;
+    vector<string> f;
+    while (getline(in, line)) {
+        lineNo++;
+        if (lineNo == 1) continue;
+        if (trim(line).empty()) continue;
+
+        splitCsv(line, f);
+        if (f.size() != 4 || f[0].empty() || f[1].empty()) {
+            warnLine(path, lineNo, "expected 4 fields with non-empty session_id and customer_id");
+            continue;
+        }
+        if (!sessionExists(sessions, f[0])) {
+            warnLine(path, lineNo, "session '" + f[0] + "' not found in events");
+            continue;
+        }
+        if (findLink(links, f[0]) != -1) {
+            warnLine(path, lineNo, "duplicate link for '" + f[0] + "' (keeping first)");
+            continue;
+        }
+
+        Link item;
+        item.sessionId = f[0];
+        item.customerId = f[1];
+        item.linkedAt = f[2];
+        item.source = f[3];
+        links.push_back(item);
+    }
+    return true;
+}
+
+bool loadTransactions(const string& path,
+                      const vector<Product>& products,
+                      vector<Transaction>& transactions) {
+    transactions.clear();
+    ifstream in(path.c_str());
+    if (!in.is_open()) {
+        cerr << "ERROR: cannot open file '" << path << "'\n";
+        return false;
+    }
+
+    string line;
+    int lineNo = 0;
+    vector<string> f;
+    while (getline(in, line)) {
+        lineNo++;
+        if (lineNo == 1) continue;
+        if (trim(line).empty()) continue;
+
+        splitCsv(line, f);
+        if (f.size() != 5 || f[0].empty() || f[1].empty() || f[2].empty()) {
+            warnLine(path, lineNo, "expected 5 fields with non-empty IDs");
+            continue;
+        }
+
+        int qty = 0;
+        long long totalAmount = 0;
+        if (!parsePositiveInt(f[3], qty) || !parseNonNegativeAmount(f[4], totalAmount)) {
+            warnLine(path, lineNo, "invalid quantity or total_amount");
+            continue;
+        }
+        if (findProduct(products, f[2]) == -1) {
+            warnLine(path, lineNo, "unknown product_id '" + f[2] + "'");
+            continue;
+        }
+
+        Transaction tx;
+        tx.id = f[0];
+        tx.customerId = f[1];
+        tx.productId = f[2];
+        tx.quantity = qty;
+        tx.totalAmount = totalAmount;
+        transactions.push_back(tx);
+    }
+    return true;
+}
 int main(int argc, char* argv[]) {
     if (argc < 2) {
         cerr << "Usage: p3 <data_folder> [session_id] [K]\n";
@@ -298,6 +422,10 @@ int main(int argc, char* argv[]) {
     if (loadEvents(folder + "/customer_events.csv", products, sessions, events)) {
         cout << "Loaded " << sessions.size() << " sessions, "
              << events.size() << " events\n";
+    }
+    vector<Transaction> transactions;
+    if (loadTransactions(folder + "/transactions.csv", products, transactions)) {
+        cout << "Loaded " << transactions.size() << " transactions\n";
     }
     return 0;
 }
