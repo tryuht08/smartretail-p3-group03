@@ -1,4 +1,6 @@
 ﻿#include <fstream>
+#include <iomanip>
+#include <limits>
 #include <iostream>
 #include <string>
 #include <vector>
@@ -33,7 +35,7 @@ struct Preference {
 struct Recommendation {
     Product product;
     int score;
-    vector<string> reasons; 
+    vector<string> reasons;
 };
 
 struct Session {
@@ -201,8 +203,6 @@ int findProduct(const vector<Product>& products, const string& id) {
                              static_cast<int>(products.size()) - 1);
 }
 
-// Temporary entry point to exercise T02 only; replaced when the team
-// integrates the full pipeline.
 // ================== T03: LOAD EVENTS & SESSIONS ==================
 
 int findOrCreateSession(vector<Session>& sessions, const string& id) {
@@ -397,35 +397,132 @@ bool loadTransactions(const string& path,
     }
     return true;
 }
-int main(int argc, char* argv[]) {
-    if (argc < 2) {
-        cerr << "Usage: p3 <data_folder> [session_id] [K]\n";
-        return 1;
-    }
-    string folder = argv[1];
-    vector<Product> products;
-    if (!loadProducts(folder + "/products.csv", products)) return 1;
 
-    cout << "Loaded " << products.size() << " products\n";
-    for (size_t i = 0; i < products.size(); i++) {
-        cout << products[i].id << " " << products[i].name << " | "
-             << products[i].category << " | " << products[i].brand << " | "
-             << products[i].price << " | " << products[i].ratingTenths / 10
-             << "." << products[i].ratingTenths % 10 << "\n";
+// T05 - Parse command-line arguments
+bool parseArgs(int argc, char* argv[],
+               string& dataFolder,
+               string& sessionId,
+               int& K) {
+
+    // Check the number of arguments
+    if (argc < 2 || argc > 4) {
+        cerr << "Usage: p3 <data_folder> [session_id] [K]\n";
+        return false;
     }
+
+    // Assign default values
+    dataFolder = argv[1];
+    sessionId = "";
+    K = 3;
+
+    // Read the optional session ID
     if (argc >= 3) {
-        int idx = findProduct(products, argv[2]);
-        cout << "find " << argv[2] << " -> " << idx << "\n";
+        sessionId = argv[2];
     }
+
+    // Read and validate K
+    if (argc == 4) {
+        string input = argv[3];
+        int value = 0;
+
+        if (input.empty()) {
+            cerr << "Error: Invalid K.\n";
+            return false;
+        }
+
+        for (char c : input) {
+            if (c < '0' || c > '9') {
+                cerr << "Error: K must be a positive integer.\n";
+                return false;
+            }
+
+            int digit = c - '0';
+
+            if (value > (numeric_limits<int>::max() - digit) / 10) {
+                cerr << "Error: K is too large.\n";
+                return false;
+            }
+
+            value = value * 10 + digit;
+        }
+
+        if (value <= 0) {
+            cerr << "Error: K must be greater than 0.\n";
+            return false;
+        }
+
+        K = value;
+    }
+
+    return true;
+}
+
+// T05 - Print identity matching summary
+void printIdentitySummary(
+    const vector<Session>& sessions,
+    const vector<Link>& links) {
+
+    // Count total and linked sessions
+    int totalSessions = static_cast<int>(sessions.size());
+    int linkedSessions = static_cast<int>(links.size());
+
+    // Print identity matching information
+    cout << "IDENTITY MATCHING\n";
+    cout << "-------------------------\n";
+
+    cout << "Total sessions: "
+         << totalSessions << endl;
+
+    cout << "Linked sessions: "
+         << linkedSessions << endl;
+
+    // Print each identity link
+    for (int i = 0; i < linkedSessions; i++) {
+        cout << links[i].sessionId
+             << " -> "
+             << links[i].customerId
+             << endl;
+    }
+
+    // Calculate identity match rate
+    double matchRate;
+
+    if (totalSessions == 0) {
+        matchRate = 0.0;
+    } else {
+        matchRate =
+            100.0 * linkedSessions / totalSessions;
+    }
+
+    // Print match rate with 2 decimal places
+    cout << fixed << setprecision(2);
+
+    cout << "Identity match rate: "
+         << matchRate << "%" << endl;
+}
+
+int main(int argc, char* argv[]) {
+    string dataFolder, sessionId;
+    int K = 3;
+    if (!parseArgs(argc, argv, dataFolder, sessionId, K)) return 1;
+
+    vector<Product> products;
+    if (!loadProducts(dataFolder + "/products.csv", products)) return 1;
+
     vector<Session> sessions;
     vector<Event> events;
-    if (loadEvents(folder + "/customer_events.csv", products, sessions, events)) {
-        cout << "Loaded " << sessions.size() << " sessions, "
-             << events.size() << " events\n";
-    }
+    if (!loadEvents(dataFolder + "/customer_events.csv", products, sessions, events)) return 1;
+
+    vector<Link> links;
+    if (!loadIdentityLinks(dataFolder + "/identity_links.csv", sessions, links)) return 1;
+
     vector<Transaction> transactions;
-    if (loadTransactions(folder + "/transactions.csv", products, transactions)) {
-        cout << "Loaded " << transactions.size() << " transactions\n";
-    }
+    if (!loadTransactions(dataFolder + "/transactions.csv", products, transactions)) return 1;
+
+    cout << "Loaded: " << products.size() << " products, "
+         << events.size() << " events (" << sessions.size() << " sessions), "
+         << links.size() << " links, "
+         << transactions.size() << " transactions\n\n";
+    printIdentitySummary(sessions, links);
     return 0;
 }
