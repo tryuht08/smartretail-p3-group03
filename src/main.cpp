@@ -203,6 +203,76 @@ int findProduct(const vector<Product>& products, const string& id) {
 
 // Temporary entry point to exercise T02 only; replaced when the team
 // integrates the full pipeline.
+// ================== T03: LOAD EVENTS & SESSIONS ==================
+
+int findOrCreateSession(vector<Session>& sessions, const string& id) {
+    for (int i = 0; i < (int)sessions.size(); i++) {
+        if (sessions[i].id == id) {
+            return i;
+        }
+    }
+    Session s;
+    s.id = id;
+    sessions.push_back(s);
+    return (int)sessions.size() - 1;
+}
+
+bool validTime(const string& time) {
+    return !trim(time).empty();
+}
+
+bool loadEvents(const string& filename,
+                const vector<Product>& products,
+                vector<Session>& sessions,
+                vector<Event>& events) {
+    sessions.clear();
+    events.clear();
+    ifstream file(filename.c_str());
+    if (!file.is_open()) {
+        cerr << "ERROR: cannot open file '" << filename << "'\n";
+        return false;
+    }
+
+    string line;
+    getline(file, line); // skip header
+    int lineNumber = 1;
+    vector<string> fields;
+
+    while (getline(file, line)) {
+        lineNumber++;
+        if (trim(line).empty()) continue;
+
+        splitCsv(line, fields);
+        if (fields.size() != 4) {
+            warnLine(filename, lineNumber, "expected 4 fields");
+            continue;
+        }
+
+        Event e;
+        e.sessionId = fields[0];
+        e.timestamp = fields[1];
+        e.type = fields[2];
+        e.productId = fields[3];
+
+        if (e.sessionId.empty() || e.type.empty() ||
+            e.productId.empty() || !validTime(e.timestamp)) {
+            warnLine(filename, lineNumber, "empty field or invalid timestamp");
+            continue;
+        }
+
+        if (e.type == "VIEW" && findProduct(products, e.productId) == -1) {
+            warnLine(filename, lineNumber, "unknown product_id '" + e.productId + "'");
+            continue;
+        }
+
+        int pos = findOrCreateSession(sessions, e.sessionId);
+        events.push_back(e);
+        if (e.type == "VIEW") {
+            sessions[pos].viewedIds.push_back(e.productId);
+        }
+    }
+    return true;
+}
 int main(int argc, char* argv[]) {
     if (argc < 2) {
         cerr << "Usage: p3 <data_folder> [session_id] [K]\n";
@@ -222,6 +292,12 @@ int main(int argc, char* argv[]) {
     if (argc >= 3) {
         int idx = findProduct(products, argv[2]);
         cout << "find " << argv[2] << " -> " << idx << "\n";
+    }
+    vector<Session> sessions;
+    vector<Event> events;
+    if (loadEvents(folder + "/customer_events.csv", products, sessions, events)) {
+        cout << "Loaded " << sessions.size() << " sessions, "
+             << events.size() << " events\n";
     }
     return 0;
 }
