@@ -15,7 +15,7 @@
 | Role | Full Name | GitHub Username | 
 | ----- | ----- | ----- | 
 | Leader | Tran Thu Thuy | `@tryuht08` | 
-| Member | Tran Quoc Khang Hy | `@tkhanghy620-gif` | 
+| Member | Tran Quoc Khang Hy | `@tkhanghy3` | 
 | Member | Le Ha Minh Anh | `@Alice-art361` | 
 | Member | Nguyen Vu Duc | `@echconvuive` | 
 
@@ -108,19 +108,19 @@ bin/p3 data/edge/dirty
 
 | ID | Task | Function / file | Assignee | Reviewer | Flowchart | PR | 
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | 
-| T01 | Repo skeleton, `.gitignore`, PR template & README task table | `.gitignore`, `README.md`, `.github/pull_request_template.md` | Tran Thu Thuy (`@tryuht08`) | Tran Quoc Khang Hy (`@tkhanghy620-gif`) | not needed | #1 | 
-| T02 | Define structs, read `products.csv` & recursive binary search | `loadProducts()`, `findProductBinary()` | Tran Quoc Khang Hy (`@tkhanghy620-gif`) | Le Ha Minh Anh (`@Alice-art361`) | yes | — | 
-| T03 | Read `customer_events.csv`, group sessions & filter `VIEW` | `loadEvents()`, `findOrCreateSession()` | Le Ha Minh Anh (`@Alice-art361`) | Nguyen Vu Duc (`@echconvuive`) | yes | — | 
-| T04 | Read `identity_links.csv` (keep first) & `transactions.csv` (skip `GUEST`) | `loadIdentityLinks()`, `loadTransactions()`, `findLink()` | Tran Thu Thuy (`@tryuht08`) | Tran Quoc Khang Hy (`@tkhanghy620-gif`) | yes | — | 
-| T05 | Parse CLI arguments & print `IDENTITY MATCHING` summary | `parseArgs()`, `printIdentitySummary()` | Nguyen Vu Duc (`@echconvuive`) | Tran Thu Thuy (`@tryuht08`) | yes | — | 
-| T06 | Draft system architecture, function call tree & struct table | `docs/architecture.md` | Tran Thu Thuy (`@tryuht08`) | Le Ha Minh Anh (`@Alice-art361`) | not needed | — | 
+| T01 | Repo skeleton, `.gitignore`, PR template & README task table | `.gitignore`, `README.md`, `.github/pull_request_template.md` | Tran Thu Thuy (`@tryuht08`) | Nguyen Vu Duc (`@echconvuive`) | not needed | #1 |
+| T02 | Define structs, read `products.csv` & recursive binary search | `loadProducts()`, `findProductBinary()` | Tran Quoc Khang Hy (`@tkhanghy3`) | Tran Thu Thuy (`@tryuht08`) | yes | #3 |
+| T03 | Read `customer_events.csv`, group sessions & filter `VIEW` | `loadEvents()`, `findOrCreateSession()` | Le Ha Minh Anh (`@Alice-art361`) | Nguyen Vu Duc (`@echconvuive`) | yes | #4 |
+| T04 | Read `identity_links.csv` (keep first) & `transactions.csv` (skip `GUEST`) | `loadIdentityLinks()`, `loadTransactions()`, `findLink()` | Tran Thu Thuy (`@tryuht08`) | Tran Quoc Khang Hy (`@tkhanghy3`) | yes | #5 |
+| T05 | Parse CLI arguments & print `IDENTITY MATCHING` summary | `parseArgs()`, `printIdentitySummary()` | Nguyen Vu Duc (`@echconvuive`) | Tran Thu Thuy (`@tryuht08`) | yes | #6 |
+| T06 | Draft system architecture, function call tree & struct table | `docs/architecture.md` | Tran Thu Thuy (`@tryuht08`) | Le Ha Minh Anh (`@Alice-art361`) | not needed | #2 |
 | T07 | **[CORE FUNCTION]** Branch selection (a)/(b)/(c), preference & budget inference | `inferPreference()`, `mostFrequentValue()` | Tran Thu Thuy (`@tryuht08`) | Nguyen Vu Duc (`@echconvuive`) | yes | — | 
-| T08 | Score products (4 rules), hard budget filter & collect reasons | `scoreProduct()`, `evaluateCatalogue()` | Tran Quoc Khang Hy (`@tkhanghy620-gif`) | Tran Thu Thuy (`@tryuht08`) | yes | — | 
-| T09 | 4-level tie-breaker & hand-written sort for Top-K | `comesBefore()`, `sortRecommendations()`, `topK()` | Le Ha Minh Anh (`@Alice-art361`) | Tran Quoc Khang Hy (`@tkhanghy620-gif`) | yes | — | 
+| T08 | Score products (4 rules), hard budget filter & collect reasons | `scoreProduct()`, `evaluateCatalogue()` | Tran Quoc Khang Hy (`@tkhanghy3`) | Tran Thu Thuy (`@tryuht08`) | yes | — | 
+| T09 | 4-level tie-breaker & hand-written sort for Top-K | `comesBefore()`, `sortRecommendations()`, `topK()` | Le Ha Minh Anh (`@Alice-art361`) | Tran Quoc Khang Hy (`@tkhanghy3`) | yes | — | 
 | T10 | Print session report, Top-K list & excluded products | `printSessionReport()`, `formatCurrency()` | Nguyen Vu Duc (`@echconvuive`) | Le Ha Minh Anh (`@Alice-art361`) | yes | — | 
-| T11 | Design `tests/test_cases.md` (TC01–TC07) with `Expected` outputs | `tests/test_cases.md`, `tests/expected/` | Tran Quoc Khang Hy (`@tkhanghy620-gif`) | Nguyen Vu Duc (`@echconvuive`) | not needed | — | 
+| T11 | Design `tests/test_cases.md` (TC01–TC07) with `Expected` outputs | `tests/test_cases.md`, `tests/expected/` | Tran Quoc Khang Hy (`@tkhanghy3`) | Nguyen Vu Duc (`@echconvuive`) | not needed | — | 
 | T12 | Run tests on `full`/`edge`, fill `Actual`, write `run_tests.sh` & finalize docs | `tests/test_cases.md`, `tests/run_tests.sh`, `docs/architecture.md` | Le Ha Minh Anh (`@Alice-art361`) | Tran Thu Thuy (`@tryuht08`) | not needed | — | 
-| T13 | Prepare presentation slides (max 10 pages PDF) & live demo script | `docs/slides.pdf` | Nguyen Vu Duc (`@echconvuive`) | Tran Quoc Khang Hy (`@tkhanghy620-gif`) | not needed | — | 
+| T13 | Prepare presentation slides (max 10 pages PDF) & live demo script | `docs/slides.pdf` | Nguyen Vu Duc (`@echconvuive`) | Tran Quoc Khang Hy (`@tkhanghy3`) | not needed | — | 
 
 ## 7. AI Declaration & References
 
