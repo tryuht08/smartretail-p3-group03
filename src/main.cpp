@@ -501,6 +501,67 @@ void printIdentitySummary(
          << matchRate << "%" << endl;
 }
 
+// T08: Score a product
+int scoreProduct(const Product& p,
+                 const Preference& pref,
+                 vector<string>& reasons) {
+
+    int score = 0;
+    reasons.clear();
+
+    if (!pref.category.empty() && p.category == pref.category) {
+        score += 3;
+        reasons.push_back("+3 same category");
+    }
+
+    if (!pref.brand.empty() && p.brand == pref.brand) {
+        score += 3;
+        reasons.push_back("+3 same brand");
+    }
+
+    if (p.ratingTenths >= 45) {
+        score += 2;
+        reasons.push_back("+2 rating >= 4.5");
+    }
+
+    if (p.price * 10 <= pref.budget * 8) {
+        score += 2;
+        reasons.push_back("+2 low price");
+    }
+
+    return score;
+}
+
+
+// T08: Filter and evaluate the catalogue
+void evaluateCatalogue(
+    const vector<Product>& products,
+    const Preference& pref,
+    vector<Recommendation>& recommendations,
+    vector<Product>& excluded) {
+
+    recommendations.clear();
+    excluded.clear();
+
+    for (size_t i = 0; i < products.size(); i++) {
+
+        if (products[i].price > pref.budget) {
+            excluded.push_back(products[i]);
+        }
+        else {
+            Recommendation rec;
+
+            rec.product = products[i];
+
+            rec.score = scoreProduct(
+                rec.product, pref, rec.reasons
+            );
+
+            recommendations.push_back(rec);
+        }
+    }
+}
+
 int main(int argc, char* argv[]) {
     string dataFolder, sessionId;
     int K = 3;
