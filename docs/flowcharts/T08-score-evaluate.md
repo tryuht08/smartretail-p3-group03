@@ -36,23 +36,28 @@ FUNCTION scoreProduct(product, preference, reasons)
     IF preferred category is not empty
        AND product category equals preferred category THEN
         ADD 3 to score
-        ADD "+3 same category" to reasons
+        ADD "same category +3" to reasons
     END IF
 
     IF preferred brand is not empty
        AND product brand equals preferred brand THEN
         ADD 3 to score
-        ADD "+3 same brand" to reasons
+        ADD "same brand +3" to reasons
     END IF
 
     IF product.ratingTenths >= 45 THEN
         ADD 2 to score
-        ADD "+2 rating >= 4.5" to reasons
+
+        SET wholePart = product.ratingTenths DIV 10
+        SET decimalPart = product.ratingTenths MOD 10
+
+        ADD "rating " + wholePart + "." +
+            decimalPart + " +2" to reasons
     END IF
 
     IF product.price * 10 <= preference.budget * 8 THEN
         ADD 2 to score
-        ADD "+2 low price" to reasons
+        ADD "low price +2" to reasons
     END IF
 
     RETURN score

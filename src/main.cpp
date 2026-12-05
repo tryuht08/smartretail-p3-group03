@@ -513,27 +513,30 @@ int scoreProduct(const Product& p,
 
     if (!pref.category.empty() && p.category == pref.category) {
         score += 3;
-        reasons.push_back("+3 same category");
+        reasons.push_back("same category +3");
     }
 
     if (!pref.brand.empty() && p.brand == pref.brand) {
         score += 3;
-        reasons.push_back("+3 same brand");
+        reasons.push_back("same brand +3");
     }
 
     if (p.ratingTenths >= 45) {
         score += 2;
-        reasons.push_back("+2 rating >= 4.5");
+        reasons.push_back(
+            "rating " +
+            to_string(p.ratingTenths / 10) + "." +
+            to_string(p.ratingTenths % 10) + " +2"
+    );
     }
 
     if (p.price * 10 <= pref.budget * 8) {
         score += 2;
-        reasons.push_back("+2 low price");
+        reasons.push_back("low price +2");
     }
 
     return score;
 }
-
 
 // T08: Filter and evaluate the catalogue
 void evaluateCatalogue(
