@@ -28,8 +28,10 @@ struct Transaction {
 };
 
 struct Preference {
+    char branch;
     string category, brand;
     long long budget;
+    vector<string> sourceIds;
 };
 
 struct Recommendation {
@@ -560,6 +562,115 @@ void evaluateCatalogue(
             recommendations.push_back(rec);
         }
     }
+    }
+// ================== T07: PREFERENCE INFERENCE [CORE] ==================
+
+string mostFrequentValue(const vector<string>& values) {
+    vector<string> keys;
+    vector<int> counts;
+    string bestVal = "";
+    int bestCount = 0;
+
+    for (size_t i = 0; i < values.size(); i++) {
+        int found = -1;
+        for (size_t k = 0; k < keys.size(); k++) {
+            if (keys[k] == values[i]) {
+                found = static_cast<int>(k);
+                break;
+            }
+        }
+        if (found == -1) {
+            keys.push_back(values[i]);
+            counts.push_back(1);
+            found = static_cast<int>(keys.size()) - 1;
+        } else {
+            counts[found]++;
+        }
+        if (counts[found] > bestCount) {
+            bestCount = counts[found];
+            bestVal = keys[found];
+        }
+    }
+    return bestVal;
+}
+
+Preference inferPreference(const Session& session,
+                           const vector<Product>& products,
+                           const vector<Link>& links,
+                           const vector<Transaction>& transactions) {
+    Preference pref;
+    pref.branch = 'c';
+    pref.category = "";
+    pref.brand = "";
+    pref.budget = 0;
+
+    // Branch (a): Identified session with valid purchase history (non-GUEST)
+    int linkIdx = findLink(links, session.id);
+    if (linkIdx != -1 && links[linkIdx].customerId != "GUEST") {
+        const string& custId = links[linkIdx].customerId;
+        vector<string> cats, brands;
+        long long maxUnitPrice = 0;
+
+        for (size_t i = 0; i < transactions.size(); i++) {
+            if (transactions[i].customerId != custId) continue;
+            int pIdx = findProduct(products, transactions[i].productId);
+            if (pIdx == -1) continue;
+
+            cats.push_back(products[pIdx].category);
+            brands.push_back(products[pIdx].brand);
+            pref.sourceIds.push_back(products[pIdx].id);
+
+            long long unitPrice = (transactions[i].quantity > 0)
+                ? (transactions[i].totalAmount / transactions[i].quantity)
+                : products[pIdx].price;
+            if (unitPrice > maxUnitPrice) maxUnitPrice = unitPrice;
+        }
+
+        if (!pref.sourceIds.empty()) {
+            pref.branch = 'a';
+            pref.category = mostFrequentValue(cats);
+            pref.brand = mostFrequentValue(brands);
+            pref.budget = maxUnitPrice * 120 / 100;
+            return pref;
+        }
+    }
+
+    // Branch (b): Anonymous or no purchases, but has VIEW events
+    if (!session.viewedIds.empty()) {
+        vector<string> cats, brands;
+        long long maxViewedPrice = 0;
+
+        for (size_t i = 0; i < session.viewedIds.size(); i++) {
+            int pIdx = findProduct(products, session.viewedIds[i]);
+            if (pIdx == -1) continue;
+
+            cats.push_back(products[pIdx].category);
+            brands.push_back(products[pIdx].brand);
+            pref.sourceIds.push_back(products[pIdx].id);
+            if (products[pIdx].price > maxViewedPrice) {
+                maxViewedPrice = products[pIdx].price;
+            }
+        }
+
+        if (!pref.sourceIds.empty()) {
+            pref.branch = 'b';
+            pref.category = mostFrequentValue(cats);
+            pref.brand = mostFrequentValue(brands);
+            pref.budget = maxViewedPrice;
+            return pref;
+        }
+    }
+
+    // Branch (c): Fallback - no purchases and no VIEW events
+    long long maxCatalogPrice = 0;
+    for (size_t i = 0; i < products.size(); i++) {
+        if (products[i].price > maxCatalogPrice) {
+            maxCatalogPrice = products[i].price;
+        }
+    }
+    pref.branch = 'c';
+    pref.budget = maxCatalogPrice;
+    return pref;
 }
 
 int main(int argc, char* argv[]) {
@@ -585,5 +696,13 @@ int main(int argc, char* argv[]) {
          << links.size() << " links, "
          << transactions.size() << " transactions\n\n";
     printIdentitySummary(sessions, links);
+
+    cout << "\nPREFERENCE INFERENCE TEST\n";
+    for (size_t i = 0; i < sessions.size(); i++) {
+        Preference pref = inferPreference(sessions[i], products, links, transactions);
+        cout << sessions[i].id << " -> Branch (" << pref.branch << ") | cat="
+             << pref.category << " | brand=" << pref.brand
+             << " | budget=" << pref.budget << "\n";
+    }
     return 0;
 }
