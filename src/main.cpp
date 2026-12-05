@@ -613,6 +613,61 @@ Preference inferPreference(const Session& session,
     return pref;
 }
 
+
+bool comesBefore(const Recommendation& a, const Recommendation& b) {
+    if (a.score != b.score)
+        return a.score > b.score;
+
+    if (a.product.ratingTenths != b.product.ratingTenths)
+        return a.product.ratingTenths > b.product.ratingTenths;
+
+    if (a.product.price != b.product.price)
+        return a.product.price < b.product.price;
+
+    return a.product.id < b.product.id;
+}
+
+void sortRecommendations(vector<Recommendation>& recommendations) {
+    int n = (int)recommendations.size();
+
+    for (int i = 0; i < n - 1; i++) {
+        bool swapped = false;
+
+        for (int j = 0; j < n - i - 1; j++) {
+            if (comesBefore(recommendations[j + 1], recommendations[j])) {
+                Recommendation temp = recommendations[j];
+                recommendations[j] = recommendations[j + 1];
+                recommendations[j + 1] = temp;
+                swapped = true;
+            }
+        }
+
+        if (!swapped) break;
+    }
+}
+
+vector<Recommendation> topK(
+    const vector<Recommendation>& recommendations, int k = 3) {
+
+    vector<Recommendation> result;
+
+    if (k <= 0) return result;
+
+    vector<Recommendation> sorted = recommendations;
+    sortRecommendations(sorted);
+
+    int count = k;
+    if (count > (int)sorted.size())
+        count = (int)sorted.size();
+
+    for (int i = 0; i < count; i++) {
+        result.push_back(sorted[i]);
+    }
+
+    return result;
+}
+
+
 int main(int argc, char* argv[]) {
     string dataFolder, sessionId;
     int K = 3;
