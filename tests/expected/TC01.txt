@@ -51,12 +51,12 @@ Branch: (a)
 Source products: P001
 Preferred category: Running Shoes
 Preferred brand: Nike
-Budget: 3,877,200 VND
+Budget: 4,308,000 VND
 Top recommendations:
-1. P001 - 8/10
-2. P005 - 8/10
-3. P007 - 5/10
-Excluded products: P002, P003, P008
+1. P003 - 8/10
+2. P001 - 8/10
+3. P005 - 8/10
+Excluded products: P008
 
 SESSION: ANON-8824
 Customer: Anonymous

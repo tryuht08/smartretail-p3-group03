@@ -623,9 +623,7 @@ Preference inferPreference(const Session& session,
             brands.push_back(products[pIdx].brand);
             pref.sourceIds.push_back(products[pIdx].id);
 
-            long long unitPrice = (transactions[i].quantity > 0)
-                ? (transactions[i].totalAmount / transactions[i].quantity)
-                : products[pIdx].price;
+            long long unitPrice = products[pIdx].price;
             if (unitPrice > maxUnitPrice) maxUnitPrice = unitPrice;
         }
 
