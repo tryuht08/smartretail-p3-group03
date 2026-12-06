@@ -1,0 +1,31 @@
+TC03 - Identified Customer without Purchase History
+
+Command: bin/p3 data/full ANON-9100 3
+
+EXPECTED RESULTS
+
+Session ID: ANON-9100
+Customer ID: C081
+Purchase history: None
+
+Branch: (b)
+Source products: P010 Asics Gel-Kayano 31
+Preferred category: Running Shoes
+Preferred brand: Asics
+Budget: 4,300,000 VND
+
+Calculation:
+Maximum viewed product price = 4,300,000 VND
+Budget = 4,300,000 VND
+
+Expected behavior:
+- The session is successfully linked to customer C081.
+- No valid purchase history is found for C081.
+- Branch (a) is not selected.
+- Branch (b) is selected because a valid VIEW event exists.
+- Product P010 is used for preference inference.
+- The preferred category is Running Shoes.
+- The preferred brand is Asics.
+- The budget equals the maximum viewed product price.
+- Products exceeding the inferred budget are excluded.
+- The program completes without crashing.

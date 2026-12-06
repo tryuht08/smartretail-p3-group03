@@ -1,0 +1,35 @@
+TC05 - Empty Dataset and Division by Zero
+
+Command: bin/p3 data/edge/empty
+
+EXPECTED RESULTS
+
+Data Loading:
+Products: 0
+Event records: 0
+Sessions: 0
+Identity links: 0
+Transactions: 0
+
+IDENTITY MATCHING
+
+Total sessions: 0
+Linked sessions: 0
+Anonymous sessions: 0
+Identity match rate: 0.00%
+
+Session reports: None
+Product recommendations: None
+
+Expected behavior:
+- All four required CSV files are read successfully.
+- CSV headers are not counted as data records.
+- No products, sessions, identity links, or transactions
+  are created.
+- Division by zero is prevented.
+- The identity match rate is displayed as 0.00%.
+- No session reports or product recommendations
+  are generated.
+- No invalid-record warnings are generated for
+  the header-only CSV files.
+- The program completes without crashing.

@@ -1,0 +1,78 @@
+TC04 - Invalid CSV Records
+
+Commands:
+bin/p3 data/full
+bin/p3 data/edge/dirty
+
+EXPECTED RESULTS
+
+Dataset 1: data/full
+
+Invalid product records:
+- P041: Negative product price.
+- P042: Incorrect number of CSV columns.
+- P005 (duplicate): Duplicate product ID.
+- P043: Rating outside the valid range.
+
+Invalid transaction records:
+- T234: Quantity equals zero.
+- T235: Unknown product ID P999.
+
+Expected behavior:
+- Invalid product records are skipped.
+- Duplicate product IDs do not create duplicate products.
+- Invalid transactions are skipped.
+- Invalid records do not influence preference inference.
+- Valid records continue to be processed.
+- Appropriate warnings are displayed.
+
+
+Dataset 2: data/edge/dirty
+
+Invalid product records:
+- P002: Missing product price.
+- P003: Negative product price.
+
+Invalid identity link:
+- X1: Empty customer ID.
+
+Invalid transaction record:
+- T001: Negative quantity.
+
+Expected data loading results:
+Valid products: 1
+Valid product ID: P001
+Sessions: 2
+Valid identity links: 0
+Valid transactions: 0
+
+IDENTITY MATCHING
+
+Total sessions: 2
+Linked sessions: 0
+Anonymous sessions: 2
+Identity match rate: 0.00%
+
+SESSION: X1
+Customer: Anonymous
+Branch: (c)
+Preferred category: None
+Preferred brand: None
+Budget: 3,590,000 VND
+Top recommendation: P001 - 2/10
+
+SESSION: X2
+Customer: Anonymous
+Branch: (b)
+Source products: P001
+Preferred category: Running Shoes
+Preferred brand: Nike
+Budget: 3,590,000 VND
+Top recommendation: P001 - 8/10
+
+Expected behavior:
+- Invalid records are skipped with appropriate warnings.
+- Warnings identify the invalid records and line numbers.
+- Only valid records influence the recommendations.
+- The program processes both datasets without crashing.
+- Unrelated CSV files are not processed.

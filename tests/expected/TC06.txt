@@ -1,0 +1,63 @@
+TC06 - Conflicting Identity Links and GUEST Transactions
+
+Command: bin/p3 data/full
+
+EXPECTED RESULTS
+
+Part 1: Conflicting Identity Links
+
+Session ID: ANON-8821
+
+First identity link:
+Customer ID: C001
+Linked at: 10:15
+
+Conflicting identity link:
+Customer ID: C077
+Linked at: 10:20
+
+Expected identity matching result:
+ANON-8821 -> C001
+
+Expected behavior:
+- The first valid identity link is retained.
+- The conflicting link to C077 is ignored.
+- ANON-8821 is counted as one linked session.
+- The original customer ID is not overwritten.
+
+
+Part 2: GUEST Transactions
+
+All transactions with customer_id = GUEST
+are ignored during preference inference.
+
+SESSION: ANON-8821
+Customer: C001
+Branch: (a)
+Source products: P005 Nike Revolution 7
+Preferred category: Running Shoes
+Preferred brand: Nike
+Budget: 2,280,000 VND
+
+Calculation:
+Transaction ID: T001
+Product ID: P005
+Quantity: 1
+Total amount: 1,900,000 VND
+
+Unit price = 1,900,000 / 1
+Unit price = 1,900,000 VND
+
+Budget = 1,900,000 * 120 / 100
+Budget = 2,280,000 VND
+
+Expected behavior:
+- Only valid purchase history belonging to C001
+  is used for preference inference.
+- GUEST transactions do not influence the
+  preferred category, preferred brand, or budget.
+- Branch (a) is selected for ANON-8821.
+- Products exceeding the inferred budget are excluded.
+- Conflicting identity links do not increase
+  the number of linked sessions.
+- The program completes without crashing.
