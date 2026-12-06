@@ -1,0 +1,94 @@
+TC07 - Equal Scores and Hard Budget Constraint
+
+Command: bin/p3 data/full ANON-9100 3
+
+EXPECTED RESULTS
+
+SESSION: ANON-9100
+Customer: C081
+Branch: (b)
+Source products: P010 Asics Gel-Kayano 31
+Preferred category: Running Shoes
+Preferred brand: Asics
+Budget: 4,300,000 VND
+Top-K: 3
+
+
+Part 1: Product Scoring
+
+P039 Asics Novablast 5
+Price: 3,500,000 VND
+Rating: 4.7
+Same category: +3
+Same brand: +3
+Rating bonus: +2
+Total score: 8/10
+
+P009 Asics Gel-Nimbus 26
+Price: 4,100,000 VND
+Rating: 4.7
+Same category: +3
+Same brand: +3
+Rating bonus: +2
+Total score: 8/10
+
+P010 Asics Gel-Kayano 31
+Price: 4,300,000 VND
+Rating: 4.6
+Same category: +3
+Same brand: +3
+Rating bonus: +2
+Total score: 8/10
+
+
+Part 2: Sorting and Top-K Ranking
+
+Expected recommendation order:
+
+1. P039 Asics Novablast 5 - 8/10
+2. P009 Asics Gel-Nimbus 26 - 8/10
+3. P010 Asics Gel-Kayano 31 - 8/10
+
+All three products have equal scores.
+The recommendation order must follow the
+specified tie-breaking rules.
+
+Exactly three recommendations are displayed.
+
+
+Part 3: Hard Budget Constraint
+
+Maximum budget: 4,300,000 VND
+
+Eligible products:
+- P039: 3,500,000 VND
+- P009: 4,100,000 VND
+- P010: 4,300,000 VND
+
+Excluded products:
+- P008: 4,500,000 VND
+- P012: 4,400,000 VND
+- P026: 5,200,000 VND
+- P040: 4,308,000 VND
+
+P010 remains eligible because its price
+equals the inferred budget.
+
+P040 is excluded because its price exceeds
+the inferred budget by 8,000 VND.
+
+
+Expected behavior:
+- Branch (b) is selected for ANON-9100.
+- The inferred budget is 4,300,000 VND.
+- Product scores are calculated correctly.
+- Equal scores are resolved using the
+  specified tie-breaking rules.
+- Products exceeding the budget are excluded.
+- Products priced exactly at the budget
+  remain eligible.
+- Only the top three recommendations
+  are displayed.
+- Invalid product records do not appear
+  in the recommendations.
+- The program completes without crashing.

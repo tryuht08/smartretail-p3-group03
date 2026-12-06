@@ -1,0 +1,26 @@
+TC02 - Identity Matching on Full Data
+
+Command: bin/p3 data/full
+
+EXPECTED RESULTS
+
+IDENTITY MATCHING
+
+Total sessions: 120
+Linked sessions: 48
+Anonymous sessions: 72
+Identity match rate: 40.00%
+
+Calculation:
+Anonymous sessions = 120 - 48 = 72
+Identity match rate = (48 / 120) * 100 = 40.00%
+
+Expected behavior:
+- All valid sessions are processed.
+- Each session is counted only once.
+- Only valid identity links are accepted.
+- Duplicate or conflicting links do not increase
+  the number of linked sessions.
+- Invalid identity links are ignored.
+- The program displays the correct identity
+  matching summary without crashing.

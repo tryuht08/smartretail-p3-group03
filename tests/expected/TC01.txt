@@ -1,0 +1,74 @@
+TC01 - Normal Execution on Sample Data
+
+Command: bin/p3 data/sample
+
+EXPECTED RESULTS
+
+Data Loading:
+Products: 8
+Event records: 21
+Sessions: 4
+Identity links: 2
+Transactions: 5
+
+IDENTITY MATCHING
+Total sessions: 4
+Linked sessions: 2
+Anonymous sessions: 2
+Identity match rate: 50.00%
+
+ANON-8821 -> C001
+ANON-8823 -> C002
+
+SESSION: ANON-8821
+Customer: C001
+Branch: (a)
+Source products: P005
+Preferred category: Running Shoes
+Preferred brand: Nike
+Budget: 2,280,000 VND
+Top recommendations:
+1. P005 - 6/10
+2. P006 - 3/10
+Excluded products: P001, P002, P003, P004, P007, P008
+
+SESSION: ANON-8822
+Customer: Anonymous
+Branch: (b)
+Source products: P002, P006
+Preferred category: Running Shoes
+Preferred brand: Adidas
+Budget: 4,200,000 VND
+Top recommendations:
+1. P002 - 8/10
+2. P006 - 8/10
+3. P003 - 5/10
+Excluded products: P008
+
+SESSION: ANON-8823
+Customer: C002
+Branch: (a)
+Source products: P001
+Preferred category: Running Shoes
+Preferred brand: Nike
+Budget: 3,877,200 VND
+Top recommendations:
+1. P001 - 8/10
+2. P005 - 8/10
+3. P007 - 5/10
+Excluded products: P002, P003, P008
+
+SESSION: ANON-8824
+Customer: Anonymous
+Branch: (b)
+Source products: P007
+Preferred category: Running Shoes
+Preferred brand: Puma
+Budget: 2,800,000 VND
+Top recommendations:
+1. P007 - 6/10
+2. P005 - 5/10
+3. P006 - 5/10
+Excluded products: P001, P002, P003, P004, P008
+
+Expected behavior: The program processes valid sample data without crashing and displays the identity matching summary and recommendations for all four sessions.
