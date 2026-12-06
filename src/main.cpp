@@ -1,4 +1,4 @@
-﻿#include <fstream>
+#include <fstream>
 #include <iomanip>
 #include <limits>
 #include <iostream>
@@ -861,12 +861,32 @@ int main(int argc, char* argv[]) {
          << transactions.size() << " transactions\n\n";
     printIdentitySummary(sessions, links);
 
-    cout << "\nPREFERENCE INFERENCE TEST\n";
+    cout << "\n";
+    bool foundSession = false;
     for (size_t i = 0; i < sessions.size(); i++) {
+        if (!sessionId.empty() && sessions[i].id != sessionId) continue;
+        foundSession = true;
+
+        string customerId = "";
+        for (size_t j = 0; j < links.size(); j++) {
+            if (links[j].sessionId == sessions[i].id) {
+                customerId = links[j].customerId;
+                break;
+            }
+        }
+
         Preference pref = inferPreference(sessions[i], products, links, transactions);
-        cout << sessions[i].id << " -> Branch (" << pref.branch << ") | cat="
-             << pref.category << " | brand=" << pref.brand
-             << " | budget=" << pref.budget << "\n";
+        vector<Recommendation> recommendations;
+        vector<Product> excluded;
+        evaluateCatalogue(products, pref, recommendations, excluded);
+        vector<Recommendation> top = topK(recommendations, K);
+
+        printSessionReport(sessions[i].id, customerId, pref.branch,
+                           pref.sourceIds, pref, top, excluded, products, K);
     }
-    return 0;
+
+    if (!sessionId.empty() && !foundSession) {
+        cout << "Session not found: " << sessionId << "\n";
+    }
+     return 0;
 }
