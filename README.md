@@ -115,9 +115,9 @@ bin/p3 data/edge/dirty
 | T05 | Parse CLI arguments & print `IDENTITY MATCHING` summary | `parseArgs()`, `printIdentitySummary()` | Nguyen Vu Duc (`@echconvuive`) | Tran Thu Thuy (`@tryuht08`) | yes | #6 |
 | T06 | Draft system architecture, function call tree & struct table | `docs/architecture.md` | Tran Thu Thuy (`@tryuht08`) | Le Ha Minh Anh (`@Alice-art361`) | not needed | #2 |
 | T07 | **[CORE FUNCTION]** Branch selection (a)/(b)/(c), preference & budget inference | `inferPreference()`, `mostFrequentValue()` | Tran Thu Thuy (`@tryuht08`) | Nguyen Vu Duc (`@echconvuive`) | yes | — | 
-| T08 | Score products (4 rules), hard budget filter & collect reasons | `scoreProduct()`, `evaluateCatalogue()` | Tran Quoc Khang Hy (`@tkhanghy3`) | Tran Thu Thuy (`@tryuht08`) | yes | — | 
+| T08 | Score products (4 rules), hard budget filter & collect reasons | `scoreProduct()`, `evaluateCatalogue()` | Tran Quoc Khang Hy (`@tkhanghy3`) | Tran Thu Thuy (`@tryuht08`) | yes | #10 |
 | T09 | 4-level tie-breaker & hand-written sort for Top-K | `comesBefore()`, `sortRecommendations()`, `topK()` | Le Ha Minh Anh (`@Alice-art361`) | Tran Quoc Khang Hy (`@tkhanghy3`) | yes | — | 
-| T10 | Print session report, Top-K list & excluded products | `printSessionReport()`, `formatCurrency()` | Nguyen Vu Duc (`@echconvuive`) | Le Ha Minh Anh (`@Alice-art361`) | yes | — | 
+| T10 | Print session report, Top-K list & excluded products | `printSessionReport()`, `formatCurrency()` | Nguyen Vu Duc (`@echconvuive`) | Le Ha Minh Anh (`@Alice-art361`) | yes | #11 |
 | T11 | Design `tests/test_cases.md` (TC01–TC07) with `Expected` outputs | `tests/test_cases.md`, `tests/expected/` | Tran Quoc Khang Hy (`@tkhanghy3`) | Nguyen Vu Duc (`@echconvuive`) | not needed | — | 
 | T12 | Run tests on `full`/`edge`, fill `Actual`, write `run_tests.sh` & finalize docs | `tests/test_cases.md`, `tests/run_tests.sh`, `docs/architecture.md` | Le Ha Minh Anh (`@Alice-art361`) | Tran Thu Thuy (`@tryuht08`) | not needed | — | 
 | T13 | Prepare presentation slides (max 10 pages PDF) & live demo script | `docs/slides.pdf` | Nguyen Vu Duc (`@echconvuive`) | Tran Quoc Khang Hy (`@tkhanghy3`) | not needed | — | 

@@ -503,6 +503,69 @@ void printIdentitySummary(
          << matchRate << "%" << endl;
 }
 
+// T08: Score a product
+int scoreProduct(const Product& p,
+                 const Preference& pref,
+                 vector<string>& reasons) {
+
+    int score = 0;
+    reasons.clear();
+
+    if (!pref.category.empty() && p.category == pref.category) {
+        score += 3;
+        reasons.push_back("same category +3");
+    }
+
+    if (!pref.brand.empty() && p.brand == pref.brand) {
+        score += 3;
+        reasons.push_back("same brand +3");
+    }
+
+    if (p.ratingTenths >= 45) {
+        score += 2;
+        reasons.push_back(
+            "rating " +
+            to_string(p.ratingTenths / 10) + "." +
+            to_string(p.ratingTenths % 10) + " +2"
+    );
+    }
+
+    if (p.price * 10 <= pref.budget * 8) {
+        score += 2;
+        reasons.push_back("low price +2");
+    }
+
+    return score;
+}
+
+// T08: Filter and evaluate the catalogue
+void evaluateCatalogue(
+    const vector<Product>& products,
+    const Preference& pref,
+    vector<Recommendation>& recommendations,
+    vector<Product>& excluded) {
+
+    recommendations.clear();
+    excluded.clear();
+
+    for (size_t i = 0; i < products.size(); i++) {
+
+        if (products[i].price > pref.budget) {
+            excluded.push_back(products[i]);
+        }
+        else {
+            Recommendation rec;
+
+            rec.product = products[i];
+
+            rec.score = scoreProduct(
+                rec.product, pref, rec.reasons
+            );
+
+            recommendations.push_back(rec);
+        }
+    }
+    }
 // ================== T07: PREFERENCE INFERENCE [CORE] ==================
 
 string mostFrequentValue(const vector<string>& values) {
@@ -667,6 +730,112 @@ vector<Recommendation> topK(
     return result;
 }
 
+// ================== T10: FORMAT CURRENCY & PRINT SESSION REPORT ==================
+
+// 2280000 -> "2,280,000". Prices and budgets are always positive (VND).
+string formatCurrency(long long amount) {
+    if (amount == 0) return "0";
+
+    string digits = "";
+    while (amount > 0) {
+        digits = char('0' + amount % 10) + digits;
+        amount = amount / 10;
+    }
+
+    string result = "";
+    int count = 0;
+    for (int i = static_cast<int>(digits.size()) - 1; i >= 0; i--) {
+        if (count > 0 && count % 3 == 0) result = "," + result;
+        result = digits[i] + result;
+        count++;
+    }
+    return result;
+}
+
+// "P005" -> "P005 Nike Revolution 7" (just the id if it is not in the catalogue).
+string productLabel(const vector<Product>& products, const string& id) {
+    int pos = findProduct(products, id);
+    if (pos == -1) return id;
+    return products[pos].id + " " + products[pos].name;
+}
+
+// ["P002", "P006"] -> "P002 Adidas Ultraboost 5, P006 Adidas Duramo SL"
+string joinLabels(const vector<string>& ids, const vector<Product>& products) {
+    string text = "";
+    for (size_t i = 0; i < ids.size(); i++) {
+        if (i > 0) text += ", ";
+        text += productLabel(products, ids[i]);
+    }
+    return text;
+}
+
+// ["same category +3", "same brand +3"] -> "same category +3, same brand +3"
+string joinReasons(const vector<string>& reasons) {
+    string text = "";
+    for (size_t i = 0; i < reasons.size(); i++) {
+        if (i > 0) text += ", ";
+        text += reasons[i];
+    }
+    return text;
+}
+
+// Excluded products -> " (P001, P002)" or "" when nothing was excluded.
+string joinIds(const vector<Product>& items) {
+    if (items.empty()) return "";
+    string text = " (";
+    for (size_t i = 0; i < items.size(); i++) {
+        if (i > 0) text += ", ";
+        text += items[i].id;
+    }
+    return text + ")";
+}
+
+// Print the full report of one session.
+// customerId is "" for an anonymous session; branch is 'a', 'b' or 'c';
+// sourceIds are the product ids used for the inference (purchased or viewed).
+void printSessionReport(const string& sessionId,
+                        const string& customerId,
+                        char branch,
+                        const vector<string>& sourceIds,
+                        const Preference& pref,
+                        const vector<Recommendation>& top,
+                        const vector<Product>& excluded,
+                        const vector<Product>& products,
+                        int K) {
+    string title;
+    string listName;
+    if (branch == 'a') {
+        title = "IDENTIFIED " + customerId + " -> preference from purchase history";
+        listName = "Purchased: ";
+    } else if (branch == 'b') {
+        title = (customerId.empty() || customerId == "GUEST" ? string("ANONYMOUS")
+                                    : "IDENTIFIED " + customerId + " (no purchases)")
+                + " -> fallback to session views";
+        listName = "Viewed: ";
+    } else {
+        title = "no purchase or view data -> recommend by rating";
+        listName = "Used for inference: none";
+    }
+
+    cout << "SESSION " << sessionId << "        [BRANCH (" << branch << "): "
+         << title << "]\n";
+    cout << listName << joinLabels(sourceIds, products) << "\n";
+
+    cout << "Inferred: category = " << (pref.category.empty() ? "(none)" : pref.category)
+         << " | brand = " << (pref.brand.empty() ? "(none)" : pref.brand)
+         << " | budget = " << formatCurrency(pref.budget) << "\n";
+    cout << "TOP " << K << " RECOMMENDATIONS\n";
+
+    for (size_t i = 0; i < top.size(); i++) {
+        string label = top[i].product.id + " " + top[i].product.name;
+        cout << i + 1 << ". " << left << setw(34) << label << right
+             << setw(2) << top[i].score << "/10   "
+             << joinReasons(top[i].reasons) << "\n";
+    }
+
+    cout << "Excluded (over budget): " << excluded.size() << " products"
+         << joinIds(excluded) << "\n\n";
+}
 
 int main(int argc, char* argv[]) {
     string dataFolder, sessionId;
@@ -691,7 +860,7 @@ int main(int argc, char* argv[]) {
          << links.size() << " links, "
          << transactions.size() << " transactions\n\n";
     printIdentitySummary(sessions, links);
-    
+
     cout << "\nPREFERENCE INFERENCE TEST\n";
     for (size_t i = 0; i < sessions.size(); i++) {
         Preference pref = inferPreference(sessions[i], products, links, transactions);
