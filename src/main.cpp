@@ -691,7 +691,7 @@ void printSessionReport(const string& sessionId,
         title = "IDENTIFIED " + customerId + " -> preference from purchase history";
         listName = "Purchased: ";
     } else if (branch == 'b') {
-        title = (customerId.empty() ? string("ANONYMOUS")
+        title = (customerId.empty() || customerId == "GUEST" ? string("ANONYMOUS")
                                     : "IDENTIFIED " + customerId + " (no purchases)")
                 + " -> fallback to session views";
         listName = "Viewed: ";

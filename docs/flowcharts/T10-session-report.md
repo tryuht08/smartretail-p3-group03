@@ -1,4 +1,4 @@
-﻿# T10 - Currency Formatting and Session Report
+# T10 - Currency Formatting and Session Report
 
 ## 1. formatCurrency()
 
@@ -68,7 +68,7 @@ FUNCTION printSessionReport(sessionId, customerId, branch, sourceIds,
         title = "IDENTIFIED " + customerId + " -> preference from purchase history"
         listName = "Purchased: "
     ELSE IF branch == 'b' THEN
-        IF customerId is empty THEN
+        IF customerId is empty OR customerId == "GUEST" THEN
             who = "ANONYMOUS"
         ELSE
             who = "IDENTIFIED " + customerId + " (no purchases)"
