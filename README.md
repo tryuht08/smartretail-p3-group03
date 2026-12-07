@@ -119,7 +119,7 @@ bin/p3 data/edge/dirty
 | T09 | 4-level tie-breaker & hand-written sort for Top-K | `comesBefore()`, `sortRecommendations()`, `topK()` | Le Ha Minh Anh (`@Alice-art361`) | Tran Quoc Khang Hy (`@tkhanghy3`) | yes | #12 |
 | T10 | Print session report, Top-K list, excluded products & fix T05 flowchart | `printSessionReport()`, `formatCurrency()` | Tran Quoc Khang Hy (`@tkhanghy3`) | Le Ha Minh Anh (`@Alice-art361`) | yes | #11 |
 | T11 | Design `tests/test_cases.md` (TC01–TC07) with `Expected` outputs | `tests/test_cases.md`, `tests/expected/` | Nguyen Vu Duc (`@echconvuive`) | Tran Thu Thuy (`@tryuht08`) | not needed | #13 |
-| T12 | Run tests on `full`/`edge`, fill `Actual`, write `run_tests.sh` & finalize docs | `tests/test_cases.md`, `tests/run_tests.sh`, `docs/architecture.md` | Le Ha Minh Anh (`@Alice-art361`) | Tran Thu Thuy (`@tryuht08`) | not needed | — | 
+| T12 | Run tests on `full`/`edge`, fill `Actual`, write `run_tests.sh` & finalize docs | `tests/test_cases.md`, `tests/run_tests.sh`, `docs/architecture.md` | Le Ha Minh Anh (`@Alice-art361`) | Tran Thu Thuy (`@tryuht08`) | not needed | #16 | 
 | T13 | Prepare presentation slides (max 10 pages PDF) & live demo script | `docs/slides.pdf` | Nguyen Vu Duc (`@echconvuive`) | Tran Quoc Khang Hy (`@tkhanghy3`) | not needed | — | 
 
 ## 7. AI Declaration & References
