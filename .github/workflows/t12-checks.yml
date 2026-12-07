@@ -1,0 +1,25 @@
+name: T12 integrated tests
+on:
+  push:
+    branches:
+      - feature/t12-run-tests-docs
+  workflow_dispatch:
+
+jobs:
+  integrated-tests:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout actual branch code
+        uses: actions/checkout@v4
+      - name: Compile and run T12
+        run: bash tests/run_tests.sh
+      - name: Upload observed Actual table and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: t12-actual-and-logs
+          path: |
+            tests/test_cases.md
+            tests/results/
