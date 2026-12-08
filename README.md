@@ -127,4 +127,6 @@ bin/p3 data/edge/dirty
 | Tool / Source | Purpose | Affected Files / Scope | 
 | ----- | ----- | ----- | 
 | Gemini | Structured project requirements, drafted `README.md` and task assignment table, and verified core `inferPreference` flowchart logic | `README.md`, `docs/flowcharts/T07-infer-preference.md` | 
+| ChatGPT | Assisted with T08 product scoring and budget filtering, edge-case test design, and T08/T09 flowcharts and pseudocode | `src/main.cpp` (T08, T09), `docs/flowcharts/T08-*`, `docs/flowcharts/T09-*`, `tests/test_t08.cpp` |
+| Claude | Explained the brief and existing code, helped write T10 (`formatCurrency()`, `printSessionReport()`), T10 flowcharts and pseudocode, re-exported T05 flowcharts with a white background, supported PR reviews, and designed the presentation slides | `src/main.cpp` (T10), `docs/flowcharts/T10-*`, `docs/flowcharts/T05-*`, `docs/slides.pdf` |
 | Course Materials (MiiN-SmartRetail Brief & GitHub Guide) | CSV data schemas, scoring rules, Pull Request workflow, and standard flowchart conventions | Entire repository | 
