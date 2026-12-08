@@ -47,8 +47,24 @@ main
 │   ├── parsePositiveInt / parseNonNegativeAmount
 │   ├── findProduct -> findProductBinary (recursive)
 │   └── warnLine
-└── printIdentitySummary
-```
+├── printIdentitySummary
+├── inferPreference (T07)
+│   ├── findLink
+│   ├── findProduct -> findProductBinary
+│   └── mostFrequentValue
+├── evaluateCatalogue (T08)
+│   └── scoreProduct
+├── topK (T09)
+│   └── sortRecommendations
+│       └── comesBefore
+└── printSessionReport (T10)
+    ├── joinLabels
+    │   └── productLabel
+    │       └── findProduct -> findProductBinary
+    ├── formatCurrency
+    ├── joinReasons
+    └── joinIds
+    ```
 
 ### Shared Structs (`src/main.cpp`)
 
