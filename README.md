@@ -120,13 +120,13 @@ bin/p3 data/edge/dirty
 | T10 | Print session report, Top-K list, excluded products & fix T05 flowchart | `printSessionReport()`, `formatCurrency()` | Tran Quoc Khang Hy (`@tkhanghy3`) | Le Ha Minh Anh (`@Alice-art361`) | yes | #11 |
 | T11 | Design `tests/test_cases.md` (TC01–TC07) with `Expected` outputs | `tests/test_cases.md`, `tests/expected/` | Nguyen Vu Duc (`@echconvuive`) | Tran Thu Thuy (`@tryuht08`) | not needed | #13 |
 | T12 | Run tests on `full`/`edge`, fill `Actual`, write `run_tests.sh` & finalize docs | `tests/test_cases.md`, `tests/run_tests.sh`, `docs/architecture.md` | Le Ha Minh Anh (`@Alice-art361`) | Tran Thu Thuy (`@tryuht08`) | not needed | #16 | 
-| T13 | Prepare presentation slides (max 10 pages PDF) & live demo script | `docs/slides.pdf` | Nguyen Vu Duc (`@echconvuive`) | Tran Quoc Khang Hy (`@tkhanghy3`) | not needed | — | 
+| T13 | Prepare presentation slides (max 10 pages PDF) & live demo script | `docs/slides.pdf` | Tran Quoc Khang Hy (`@tkhanghy3`) | Nguyen Vu Duc (`@echconvuive`) | not needed | #18 |
 
 ## 7. AI Declaration & References
 
-| Tool / Source | Purpose | Affected Files / Scope | 
-| ----- | ----- | ----- | 
-| Gemini | Structured project requirements, drafted `README.md` and task assignment table, and verified core `inferPreference` flowchart logic | `README.md`, `docs/flowcharts/T07-infer-preference.md` | 
-| ChatGPT | Assisted with T08 product scoring and budget filtering, edge-case test design, and T08/T09 flowcharts and pseudocode | `src/main.cpp` (T08, T09), `docs/flowcharts/T08-*`, `docs/flowcharts/T09-*`, `tests/test_t08.cpp` |
-| Claude | Explained the brief and existing code, helped write T10 (`formatCurrency()`, `printSessionReport()`), T10 flowcharts and pseudocode, re-exported T05 flowcharts with a white background, supported PR reviews, and designed the presentation slides | `src/main.cpp` (T10), `docs/flowcharts/T10-*`, `docs/flowcharts/T05-*`, `docs/slides.pdf` |
-| Course Materials (MiiN-SmartRetail Brief & GitHub Guide) | CSV data schemas, scoring rules, Pull Request workflow, and standard flowchart conventions | Entire repository | 
+| Tool / Source | Purpose | Affected Files / Scope |
+| ----- | ----- | ----- |
+| Gemini | Structured project requirements, drafted `README.md` and task table, verified `T07` (`inferPreference`) flowchart logic and `main()` pipeline fix | `README.md`, `src/main.cpp` (`T07`, `main()`), `docs/flowcharts/T07-infer-preference.*` |
+| ChatGPT | Assisted with `T08` (`scoreProduct`, `evaluateCatalogue`) scoring/filtering, edge-case test design, and `T08`/`T09` flowcharts & pseudocode | `src/main.cpp` (`T08`, `T09`), `docs/flowcharts/T08-*`, `docs/flowcharts/T09-*`, `tests/test_cases.md` |
+| Claude | Explained project brief, assisted with `T10` (`printSessionReport`, `formatCurrency`), `T05` white-background flowchart re-export, review support, and presentation slide design | `src/main.cpp` (`T10`), `docs/flowcharts/T05-*`, `docs/flowcharts/T10-*`, `docs/slides.pdf` |
+| Course Materials (MiiN-SmartRetail Brief & GitHub Guide) | CSV data schemas, scoring rules, Pull Request workflow, and standard flowchart conventions | Entire repository |
